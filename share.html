@@ -44,8 +44,11 @@
     <p class="note">コードが長いので、ボタンでコピーするのがおすすめです。</p>
   </div>
 </div>
+<script src="share-code-1.js"></script>
+<script src="share-code-2.js"></script>
 <script>
-  Promise.all([fetch("share-code-1.txt").then(r => r.text()), fetch("share-code-2.txt").then(r => r.text())])
+  if (window.__C1 && window.__C2) { document.getElementById("code").value = window.__C1 + window.__C2; } else { document.getElementById("code").value = "コードを読み込めませんでした"; }
+  if (false) Promise.all([fetch("share-code-1.txt").then(r => r.text()), fetch("share-code-2.txt").then(r => r.text())])
     .then(function (parts) { document.getElementById("code").value = parts.join("").trim(); })
     .catch(function () { document.getElementById("code").value = "コードを読み込めませんでした"; });
   document.getElementById("copyBtn").addEventListener("click", function () {
