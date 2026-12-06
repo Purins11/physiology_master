@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記述問題｜生理学まとめ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f0faf8; color: #134e4a; line-height: 1.7; padding: 20px 16px 48px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  a.back { color: #0f766e; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 24px; margin: 12px 0 8px; }
+  p.lead { font-size: 15px; margin-bottom: 16px; }
+  .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(19,78,74,.06); }
+  .unit { font-size: 12.5px; color: #0f766e; font-weight: bold; }
+  .q { font-size: 16px; font-weight: bold; margin: 6px 0 10px; }
+  .kw span { display: inline-block; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; margin: 0 6px 6px 0; }
+  textarea { width: 100%; min-height: 110px; font-size: 14.5px; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px; margin-top: 8px; font-family: inherit; }
+  button { padding: 10px 16px; font-size: 14.5px; font-weight: bold; color: #fff; background: #0d9488; border: none; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+  button.grade-o { background: #0d9488; } button.grade-x { background: #b45309; margin-left: 8px; }
+  .answer { display: none; background: #f0fdfa; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 14.5px; }
+  .answer h3 { font-size: 14px; color: #0f766e; margin: 8px 0 4px; }
+  .done { font-size: 13px; color: #0f766e; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 生理学まとめトップへ</a>
+  <h1>✍️ 仕上げ課題・記述問題（全15問）</h1>
+  <p class="lead">過去問スタイルの記述問題です。まず答案を書いてから「模範解答と採点ポイントを見る」を押し、○×で自己採点してください。自己採点はこのブラウザに保存されます。答案の文章自体は保存されません。</p>
+  <div id="list"></div>
+</div>
+<script>
+const ESSAYS = [{"unit": 1, "unitName": "嗅覚・味覚", "q": "匂い物質が嗅神経細胞を脱分極させるまでの信号変換と、匂いの順応が起こる仕組みを説明せよ。", "kw": ["Golf", "ACIII", "cAMP", "CNGチャネル", "TMEM16B", "NKCC1", "CaMKII", "PDE"], "a": "匂い物質が嗅覚受容体に結合するとGolfが活性化し、III型アデニル酸シクラーゼ（ACIII）がcAMPを産生する。cAMPがCNGチャネルを開いてNa⁺・Ca²⁺が流入し、流入したCa²⁺がTMEM16B（Ca²⁺活性化Cl⁻チャネル）を開く。嗅神経細胞はNKCC1により細胞内Cl⁻濃度が高いため、Cl⁻は流出して脱分極を増強する。順応はCa²⁺/カルモジュリンが①CNGチャネルを抑制、②PDEを活性化してcAMPを分解、③CaMKIIがACIIIをリン酸化して抑制、の3方向で起こる。", "pts": "信号変換の順序（受容体→Golf→ACIII→cAMP→CNG→TMEM16B）が書けているか。Cl⁻流出が脱分極になる理由（NKCC1で細胞内Cl⁻が高い）に触れているか。順応の3作用を挙げられているか。"}, {"unit": 1, "unitName": "嗅覚・味覚", "q": "5つの基本味のうち、甘味・うま味・苦味と、酸味・塩味では受容の仕組みがどう違うか説明せよ。", "kw": ["T1R2+T1R3", "T1R1+T1R3", "T2R", "GPCR", "TRPM5", "Otop1", "ENaC", "イオンチャネル"], "a": "甘味（T1R2+T1R3）、うま味（T1R1+T1R3）、苦味（T2R群）はGPCRで受容され、IP3経路でCa²⁺が上昇しTRPM5が開いて脱分極する（II型細胞）。一方、酸味はH⁺がOtop1チャネルを通る（III型細胞）、塩味（低濃度のNa⁺）はENaCを通ってNa⁺が流入することで受容される。つまり前者は受容体タンパク質を介する代謝型、後者はイオンがチャネルを直接通る型である。", "pts": "甘・うま・苦＝GPCR、酸・塩＝イオンチャネルという整理ができているか。受容体の組み合わせとTRPM5・ENaCに触れているか。"}, {"unit": 2, "unitName": "心電図", "q": "心室筋の活動電位の各相（0〜4相）で主に働くイオン電流と、心電図の波形との対応を説明せよ。", "kw": ["Na⁺流入", "Ito", "プラトー", "Ca²⁺流入", "K⁺流出", "QRS波", "ST部分", "T波"], "a": "0相は電位依存性Na⁺チャネルの急速なNa⁺流入による立ち上がりで、心電図のQRS波に対応する。1相はIto（K⁺の一過性流出）による小さなノッチ。2相はL型Ca²⁺流入とK⁺流出のつり合いで膜電位が保たれるプラトーで、ST部分に対応する。3相はK⁺流出が優位になり再分極し、T波に対応する。4相は静止膜電位で、PQ部分にあたる。", "pts": "各相の主役のイオン電流が正しいか。0相=QRS、2相=ST、3相=Tの対応が書けているか。"}, {"unit": 2, "unitName": "心電図", "q": "WPW症候群の心電図でPQ間隔の短縮とデルタ波が見られる理由を説明せよ。", "kw": ["副伝導路", "ケント束", "房室結節", "伝導遅延", "心室の早期興奮", "融合波形"], "a": "WPW症候群では房室結節とは別にケント束などの副伝導路が心房と心室をつないでいる。副伝導路には房室結節のような伝導遅延がないため、心房の興奮が早く心室に届きPQ間隔が短縮する。早く興奮した部分は心室筋をゆっくり伝わるため、QRSの立ち上がりがなだらかなデルタ波となり、その後通常の伝導系からの興奮と融合した波形になる。", "pts": "副伝導路の存在と「房室結節の遅延をバイパスする」ことが書けているか。デルタ波＝早期興奮部分の緩やかな伝播、と結びつけているか。"}, {"unit": 3, "unitName": "聴覚・平衡覚", "q": "蝸牛で音の高さが分析される仕組みと、有毛細胞で機械刺激が電気信号に変換される仕組みを説明せよ。", "kw": ["基底膜", "トノトピー", "高音は基部", "低音は頂部", "チップリンク", "K⁺流入", "内リンパ"], "a": "基底膜は基部ほど硬く狭く、頂部ほど柔らかく広いため、高音は基部、低音は頂部で最大振幅となり、場所で周波数が分析される（トノトピー）。有毛細胞の不動毛が傾くとチップリンクが引かれて機械受容チャネルが開き、内リンパ（K⁺が多く電位が+80mV）からK⁺が流入して脱分極する。外有毛細胞はプレスチンで伸縮し振動を増幅する。", "pts": "基底膜の場所と周波数の対応、チップリンク→K⁺流入の順序、内リンパの高K⁺・+80mVの意味に触れているか。"}, {"unit": 3, "unitName": "聴覚・平衡覚", "q": "頭を右へ回転させたとき、眼が左へ動く前庭動眼反射が起こる経路を、半規管の有毛細胞から外眼筋まで順に説明せよ。", "kw": ["水平半規管", "内リンパの慣性", "右は興奮・左は抑制", "前庭神経核", "内側縦束", "外転神経核", "動眼神経核"], "a": "頭が右へ回ると、内リンパが慣性で遅れ、右水平半規管の有毛細胞は興奮し、左は抑制される。信号は前庭神経核に入り、内側縦束を介して左の外転神経核（左外側直筋）と右の動眼神経核（右内側直筋）へ伝わる。両眼が左へ動き、視線が保たれる。頭の動きと反対向きに眼を動かすことで網膜像のぶれを防ぐ反射である。", "pts": "内リンパの慣性、右興奮・左抑制、MLFを介した外転・動眼神経核への経路、眼の動く向きが一貫しているか。"}, {"unit": 4, "unitName": "大脳皮質と高次機能", "q": "Broca失語とWernicke失語を、言語表出・理解・発話の流暢さの点で比較せよ。", "kw": ["Broca野", "前頭葉", "非流暢", "理解は保たれる", "Wernicke野", "側頭葉", "流暢だが意味がない", "理解障害"], "a": "Broca失語は前頭葉のBroca野の障害で、発話は非流暢でたどたどしいが、言葉の理解は比較的保たれる。Wernicke失語は側頭葉のWernicke野の障害で、発話自体は流暢だが内容が乏しく、言葉の理解が障害される。表出の運動面と言語理解の分業として対比できる。", "pts": "部位（前頭葉/側頭葉）、流暢さ（非流暢/流暢）、理解（保たれる/障害）の3点が対比できているか。"}, {"unit": 4, "unitName": "大脳皮質と高次機能", "q": "視覚の腹側経路と背側経路の役割の違いと、それぞれの障害で起こる症状を説明せよ。", "kw": ["腹側経路", "側頭葉", "what", "形態・色", "相貌失認", "背側経路", "頭頂葉", "where/how", "運動・位置"], "a": "腹側経路は後頭葉から側頭葉へ向かい、形態や色から「何であるか（what）」を処理し、障害では物体や顔が分からない相貌失認などが起こる。背側経路は頭頂葉へ向かい、位置や運動の「どこ・どのように（where/how）」を処理し、障害では対象への手の到達や運動の知覚が障害される。", "pts": "腹側=what=側頭葉、背側=where/how=頭頂葉の対応と、障害症状が書けているか。"}, {"unit": 5, "unitName": "記憶・学習", "q": "海馬CA1のシナプスで長期増強（LTP）が起こる仕組みを、NMDA受容体の性質から説明せよ。", "kw": ["グルタミン酸", "Mg²⁺ブロック", "脱分極", "Ca²⁺流入", "CaMKII", "AMPA受容体の挿入"], "a": "シェーファー側枝からグルタミン酸が放出されても、静止時にはNMDA受容体はMg²⁺でブロックされている。高頻度刺激で後シナプスが十分に脱分極するとMg²⁺ブロックが外れ、NMDA受容体を通ってCa²⁺が流入する。Ca²⁺/カルモジュリンがCaMKIIを活性化し、AMPA受容体のリン酸化と膜への挿入が起こってシナプス伝達が長く強まる。", "pts": "NMDA受容体が「グルタミン酸と脱分極の両方が必要な同時検出器」であること、Ca²⁺→CaMKII→AMPA受容体増加の流れが書けているか。"}, {"unit": 5, "unitName": "記憶・学習", "q": "小脳の長期抑圧（LTD）が起こる仕組みを、平行線維と登上線維の入力からAMPA受容体の数の変化まで説明せよ。", "kw": ["平行線維", "登上線維", "mGluR1", "IP3", "Ca²⁺", "PKC", "AMPA受容体内在化", "エンドサイトーシス"], "a": "プルキンエ細胞に平行線維と登上線維が同時に入力すると、平行線維のグルタミン酸がmGluR1を介してIP3を作り、登上線維による脱分極と合わせて細胞内Ca²⁺が大きく上昇する。Ca²⁺とジアシルグリセロールでPKCが活性化し、AMPA受容体がリン酸化されてエンドサイトーシスにより膜から取り込まれる。結果として平行線維シナプスの伝達が長く弱まる。", "pts": "2入力の同時性、mGluR1→IP3→Ca²⁺、PKC、AMPA受容体の内在化（数が減る方向）が書けているか。"}, {"unit": 5, "unitName": "記憶・学習", "q": "苔状線維のシナプスで起こるLTPがNMDA受容体に依存しない理由と、その仕組みを、シェーファー側枝のLTPと対比して説明せよ。", "kw": ["苔状線維", "CA3", "シナプス前", "cAMP", "PKA", "伝達物質の放出増加", "シェーファー側枝は後シナプス・NMDA依存"], "a": "シェーファー側枝のLTPは後シナプス（CA1）のNMDA受容体へのCa²⁺流入が引き金になる。一方、歯状回からCA3への苔状線維のLTPはシナプス前終末で起こり、Ca²⁺流入がアデニル酸シクラーゼを活性化してcAMPが増え、PKAを介して伝達物質の放出量が増えることで生じる。変化の場所が前か後か、引き金がNMDA受容体かどうかが対比点である。", "pts": "苔状線維LTP＝シナプス前・cAMP/PKA・放出増加、シェーファー＝後シナプス・NMDA依存、の対比ができているか。"}, {"unit": 6, "unitName": "生理学実習導入", "q": "高濃度K⁺液に心臓を浸すと心臓が停止する理由を、K⁺の平衡電位と電位依存性Na⁺チャネルの状態に触れて説明せよ。", "kw": ["K⁺平衡電位", "脱分極", "静止膜電位が浅くなる", "Na⁺チャネルの不活性化", "0相が立たない"], "a": "細胞外K⁺濃度が上がるとK⁺の平衡電位が浅くなり、静止膜電位も脱分極側にとどまる。膜が脱分極したままでは電位依存性Na⁺チャネルの不活性化が回復せず、活動電位の0相（急速な立ち上がり）が起こせなくなる。興奮が伝わらなくなり、心臓は停止する。", "pts": "平衡電位が浅くなる→持続的脱分極→Na⁺チャネル不活性化→0相が立たない、の因果がつながっているか。"}, {"unit": 6, "unitName": "生理学実習導入", "q": "GCaMPを用いたCa²⁺イメージングの原理と、ΔF/F0で表す理由を説明せよ。", "kw": ["GCaMP", "カルモジュリン", "Ca²⁺結合で蛍光増強", "ΔF/F0", "ベースライン", "発現量のばらつきの補正"], "a": "GCaMPはCa²⁺がカルモジュリン部分に結合すると構造が変わり、GFPの蛍光が強くなる遺伝子コード型センサーである。蛍光の絶対値はセンサーの発現量や細胞の厚みで変わるため、ベースライン蛍光F0で割った変化率ΔF/F0で表すことで、細胞間のばらつきを補正して活動を比較できる。", "pts": "Ca²⁺結合→蛍光増強の原理と、ΔF/F0にする理由（発現量などのばらつき補正）が書けているか。"}, {"unit": 7, "unitName": "消化・吸収", "q": "ビリルビンがヘモグロビンから生まれて胆汁中に排泄されるまでの経路を、処理する臓器・細胞と変換の順に説明せよ。", "kw": ["マクロファージ", "ヘム", "ビリベルジン", "非抱合型ビリルビン", "アルブミン", "肝臓", "グルクロン酸抱合", "胆汁"], "a": "老化した赤血球は脾臓などのマクロファージに処理され、ヘモグロビンがヘムになる。ヘムはビリベルジンを経て非抱合型ビリルビンとなり、血中ではアルブミンと結合して肝臓へ運ばれる。肝細胞でグルクロン酸抱合を受けて水溶性の抱合型ビリルビンとなり、胆汁中に排泄されて腸へ出る。", "pts": "マクロファージ→（ビリベルジン）→非抱合型→アルブミンで輸送→肝で抱合→胆汁、の順序と場所が書けているか。"}, {"unit": 7, "unitName": "消化・吸収", "q": "コレシストキニン（CCK）とセクレチンの分泌刺激と作用を対比して説明せよ。", "kw": ["CCK", "I細胞", "脂肪・ペプチド", "胆嚢収縮", "膵酵素", "セクレチン", "S細胞", "胃酸", "重炭酸"], "a": "CCKは十二指腸のI細胞から、脂肪酸やペプチドなどの消化産物を刺激として分泌され、胆嚢を収縮させ、膵酵素の分泌を促し、胃排出を遅らせる。セクレチンはS細胞から、十二指腸に入った酸を刺激として分泌され、膵液の重炭酸（HCO₃⁻）分泌を促して酸を中和する。脂質・タンパク消化を進めるCCKと、酸を中和するセクレチンの分業である。", "pts": "分泌細胞（I/S）、刺激（脂肪・ペプチド/酸）、主作用（胆嚢収縮・膵酵素/重炭酸で中和）が対比できているか。"}];
+const KEY = "physio-essay-progress-v1";
+let prog = {};
+try { prog = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { prog = {}; }
+const list = document.getElementById("list");
+ESSAYS.forEach(function (e, i) {
+  const id = "essay-" + (i + 1);
+  const card = document.createElement("div"); card.className = "card";
+  card.innerHTML = '<div class="unit">単元' + e.unit + " " + e.unitName + '</div>' +
+    '<div class="q">' + e.q + '</div>' +
+    '<div class="kw">' + e.kw.map(function (k) { return "<span>" + k + "</span>"; }).join("") + '</div>' +
+    '<textarea placeholder="ここに答案を書いてみる"></textarea>' +
+    '<br><button type="button" class="show">模範解答と採点ポイントを見る</button>' +
+    '<div class="answer"><h3>模範解答</h3><p>' + e.a + '</p><h3>採点ポイント</h3><p>' + e.pts + '</p>' +
+    '<button type="button" class="grade-o">○ 書けた</button><button type="button" class="grade-x">× 書けなかった</button></div>' +
+    '<div class="done"></div>';
+  const ans = card.querySelector(".answer");
+  const done = card.querySelector(".done");
+  function renderDone() { done.textContent = prog[id] === "o" ? "自己採点：○ 書けた" : prog[id] === "x" ? "自己採点：× 書けなかった（苦手リスト行き）" : ""; }
+  renderDone();
+  card.querySelector(".show").addEventListener("click", function () { ans.style.display = "block"; });
+  card.querySelector(".grade-o").addEventListener("click", function () { prog[id] = "o"; localStorage.setItem(KEY, JSON.stringify(prog)); renderDone(); });
+  card.querySelector(".grade-x").addEventListener("click", function () { prog[id] = "x"; localStorage.setItem(KEY, JSON.stringify(prog)); renderDone(); });
+  list.appendChild(card);
+});
+</script>
+</body>
+</html>
