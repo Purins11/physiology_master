@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共有コード｜生理学まとめ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f0faf8; color: #134e4a; line-height: 1.7; padding: 20px 16px 48px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  a.back { color: #0f766e; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 24px; margin: 12px 0 8px; }
+  p.lead { font-size: 15px; margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid #ccfbf1; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(19,78,74,.06); }
+  .card h2 { font-size: 17px; margin-bottom: 10px; }
+  .card ol { padding-left: 22px; font-size: 14.5px; }
+  .card ol li { margin-bottom: 6px; }
+  textarea { width: 100%; height: 140px; font-size: 11px; font-family: monospace; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px; background: #f0fdfa; color: #134e4a; resize: vertical; }
+  button { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 16px; font-weight: bold; color: #fff; background: #0d9488; border: none; border-radius: 12px; cursor: pointer; }
+  button:active { background: #0f766e; }
+  .note { font-size: 13px; color: #5f7370; margin-top: 10px; }
+  a.app { color: #0f766e; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 生理学まとめトップへ</a>
+  <h1>📤 共有コード（生理学 全69件）</h1>
+  <p class="lead">「本文暗記マスター」で生理学の要点まとめ（全7単元・69件）を取り込むための共有コードです。用語は自動で隠れる設定になっています。</p>
+
+  <div class="card">
+    <h2>取り込み方</h2>
+    <ol>
+      <li>下のボタンで共有コードをコピーする</li>
+      <li><a class="app" href="https://purins11.github.io/textbook_master/" target="_blank" rel="noopener">本文暗記マスター</a> を開く</li>
+      <li>「バックアップ・共有」→「共有コードを貼り付け」に貼って取り込む</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>共有コード</h2>
+    <textarea id="code" readonly>読み込み中…</textarea>
+    <button id="copyBtn" type="button">共有コードをコピーする</button>
+    <p class="note">コードが長いので、ボタンでコピーするのがおすすめです。</p>
+  </div>
+</div>
+<script>
+  Promise.all([fetch("share-code-1.txt").then(r => r.text()), fetch("share-code-2.txt").then(r => r.text())])
+    .then(function (parts) { document.getElementById("code").value = parts.join("").trim(); })
+    .catch(function () { document.getElementById("code").value = "コードを読み込めませんでした"; });
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var ta = document.getElementById("code");
+    var btn = document.getElementById("copyBtn");
+    function done() { btn.textContent = "コピーしました ✓"; setTimeout(function(){ btn.textContent = "共有コードをコピーする"; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done).catch(function(){ ta.select(); document.execCommand("copy"); done(); });
+    } else { ta.select(); document.execCommand("copy"); done(); }
+  });
+</script>
+</body>
+</html>
