@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生理学まとめ</title>
+<style>
+  :root{
+    --bg:#f4f7f5; --card:#ffffff; --ink:#1f2a26; --sub:#5b6b64;
+    --accent:#0e7c66; --accent-dark:#0a5f4f; --line:#dce5e0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.7;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 48px;}
+  header{padding:28px 4px 8px; text-align:center;}
+  header h1{font-size:2rem; letter-spacing:.04em;}
+  header p{color:var(--sub); margin-top:6px; font-size:.95rem;}
+  .badge{
+    display:inline-block; background:var(--accent); color:#fff;
+    font-size:.75rem; padding:2px 10px; border-radius:999px; margin-bottom:10px;
+  }
+  section{margin-top:28px;}
+  section h2{font-size:1.15rem; margin-bottom:12px; border-left:4px solid var(--accent); padding-left:10px;}
+  .card{
+    display:block; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px; text-decoration:none; color:var(--ink);
+    box-shadow:0 1px 3px rgba(20,40,35,.06);
+  }
+  a.card:active{transform:scale(.99);}
+  .card .card-title{font-size:1.2rem; font-weight:700; display:flex; align-items:center; gap:8px;}
+  .card .card-title .arrow{margin-left:auto; color:var(--accent); font-weight:700;}
+  .card p{color:var(--sub); font-size:.92rem; margin-top:6px;}
+  .chips{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    background:#e8f3ef; color:var(--accent-dark); font-size:.78rem;
+    padding:2px 10px; border-radius:999px;
+  }
+  .links{display:grid; gap:12px;}
+  @media (min-width:560px){ .links{grid-template-columns:1fr 1fr;} }
+  .unit-list{list-style:none; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .unit-list li{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 16px; border-bottom:1px solid var(--line); font-size:.98rem;
+  }
+  .unit-list li:last-child{border-bottom:none;}
+  .unit-list .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+    font-size:.82rem; font-weight:700; margin-right:10px; flex:none;
+  }
+  .unit-list .name{display:flex; align-items:center;}
+  .unit-list .count{color:var(--sub); font-size:.85rem; white-space:nowrap;}
+  footer{margin-top:40px; text-align:center; color:var(--sub); font-size:.8rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">分子生理学 試験対策</span>
+    <h1>生理学まとめ</h1>
+    <p>問題集アプリとポッドキャストで、全7単元を「なぜそうなるか」まで復習できるまとめページです。</p>
+  </header>
+
+  <section>
+    <h2>問題集アプリ</h2>
+    <a class="card" href="quiz.html">
+      <div class="card-title">📝 生理学問題集<span class="arrow">開く →</span></div>
+      <p>全240問（一問一答175問＋選択問題65問）を収録。単元別に出題でき、間違えた問題は自動で苦手リストに入って、苦手だけを繰り返し復習できます。進捗はブラウザに保存されます。</p>
+      <div class="chips">
+        <span class="chip">全240問</span>
+        <span class="chip">単元別出題</span>
+        <span class="chip">全単元ミックス</span>
+        <span class="chip">苦手リスト復習</span>
+        <span class="chip">正答率表示</span>
+      </div>
+    </a>
+  </section>
+
+  <section>
+    <h2>資料まとめ</h2>
+    <a class="card" href="materials.html">
+      <div class="card-title">📖 生理学 資料まとめ<span class="arrow">開く →</span></div>
+      <p>学習教材の「要点まとめ」を全7単元分、見出し・箇条書き・表で読みやすく整理したページです。問題を解く前の確認や、解いたあとの振り返りに使えます。</p>
+      <div class="chips">
+        <span class="chip">全7単元</span>
+        <span class="chip">要点まとめ</span>
+        <span class="chip">単元別目次</span>
+        <span class="chip">数値・用語は教材準拠</span>
+      </div>
+    </a>
+  </section>
+
+  <section>
+    <h2>ポッドキャスト「生理学テスト対策 with Muse」</h2>
+    <div class="links">
+      <a class="card" href="https://open.spotify.com/show/75CGgdA3Nt6N14SbjT9EJb" target="_blank" rel="noopener">
+        <div class="card-title">🎧 Spotifyで聴く<span class="arrow">↗</span></div>
+        <p>Spotifyの番組ページを開きます。</p>
+      </a>
+      <a class="card" href="https://muse.ai/podcasts/feed/1454854771048112/64c4fcac-786f-482d-a9a4-835138a10a2e" target="_blank" rel="noopener">
+        <div class="card-title">📡 RSSフィード<span class="arrow">↗</span></div>
+        <p>ポッドキャストアプリに登録して聴けます（フィードのURL）。</p>
+      </a>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <div class="card-title">シリーズ紹介</div>
+      <p>
+        ・<strong>通常版（6本）</strong>：単元ごとに要点を対話形式で解説（各回約8〜10分）<br>
+        ・<strong>詳細版（6本）</strong>：通常版より掘り下げたロングバージョン（各回約16〜22分）<br>
+        ・<strong>一問一答ポッドキャスト（6本）</strong>：問題を読み上げ→考える間→答えと解説、の聞き流し問題集形式（各回約15〜18分）
+      </p>
+      <p>対象単元：嗅覚・味覚／心電図／聴覚・平衡覚／大脳皮質と高次機能／記憶・学習／消化・吸収</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>単元一覧（全7単元・240問）</h2>
+    <ul class="unit-list">
+      <li><span class="name"><span class="num">1</span>嗅覚・味覚</span><span class="count">35問</span></li>
+      <li><span class="name"><span class="num">2</span>心電図</span><span class="count">34問</span></li>
+      <li><span class="name"><span class="num">3</span>聴覚・平衡覚</span><span class="count">35問</span></li>
+      <li><span class="name"><span class="num">4</span>大脳皮質と高次機能</span><span class="count">33問</span></li>
+      <li><span class="name"><span class="num">5</span>記憶・学習</span><span class="count">34問</span></li>
+      <li><span class="name"><span class="num">6</span>生理学実習導入</span><span class="count">34問</span></li>
+      <li><span class="name"><span class="num">7</span>消化・吸収</span><span class="count">35問</span></li>
+    </ul>
+  </section>
+
+  <footer>生理学まとめ — 試験対策用に作成</footer>
+</div>
+</body>
+</html>
